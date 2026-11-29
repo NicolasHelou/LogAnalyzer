@@ -1,15 +1,20 @@
 #from parsers.csv_parser import read_csv
 #from operator import itemgetter
+import pathlib
 
 def normalize_csv_event(event):
-    event = {
-        "timestamp": "2026-11-07 09:15:22",
-        "severity": "INFO",
-        "event_type": "USER_LOGIN",
-        "username": "jdoe",
-        "source_ip": "192.0.2.15"
+    normal_event = {
+        "timestamp": "",
+        "severity": "",
+        "event_type": "",
+        "username": "",
+        "source_ip": "",
+        "source_format": "",
+        "raw_event": ""
     }
 
+    raw_event = event
+    
     timestamp = event.get("timestamp")
     severity = event.get("severity")
     eventtype = event.get("event_type")
@@ -27,4 +32,12 @@ def normalize_csv_event(event):
     if not source:
         source = None
 
-    print("Timestamp: " + timestamp + ", Severity: " + severity + ", Event Type: " + eventtype + ", Username: " + user + ", Source IP: " + source)
+    normal_event["timestamp"] = timestamp
+    normal_event["severity"] = severity
+    normal_event["event_type"] = eventtype
+    normal_event["username"] = user
+    normal_event["source_ip"] = source
+    normal_event["source_format"] = "csv"
+    normal_event["raw_event"] = raw_event
+
+    return normal_event
